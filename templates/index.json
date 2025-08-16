@@ -1,24 +1,92 @@
 {
   "sections": {
-    "hero": {
-      "type": "hero",
-      "settings": {}
-    },
-    "featured": {
-      "type": "featured-collection",
+    "promo-bar": {
+      "type": "promo-bar",
       "settings": {
-        "heading": "Onze favorieten",
-        "products_to_show": 8
+        "text": "Gratis verzending vanaf €50 | Vandaag besteld, morgen in huis!",
+        "background_color": "#D8F3DC",
+        "text_color": "#333333"
       }
     },
-    "rich": {
+    "header": {
+      "type": "header",
+      "settings": {
+        "logo": "shopify://shop_images/kleine-boefies-logo.png",
+        "menu": "main-menu",
+        "sticky_header": true
+      }
+    },
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "title": "Kleine Boefies – outfits om in te spelen",
+        "text": "Zachte stoffen, speelse prints en praktische details. Mix & match kleding en accessoires voor elke dag.",
+        "button_1_label": "Shop nu",
+        "button_1_link": "/collections/all",
+        "button_2_label": "Ontdek",
+        "button_2_link": "/collections",
+        "image": "shopify://shop_images/hero-kids-fashion.jpg",
+        "background_color": "#FDE2E4"
+      }
+    },
+    "featured-collection": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Onze favorieten",
+        "collection": "nieuw-binnen",
+        "products_to_show": 6
+      }
+    },
+    "rich-text": {
       "type": "rich-text",
-      "settings": {}
+      "settings": {
+        "title": "Waarom kiezen voor Kleine Boefies?",
+        "text": "Omdat elk kind uniek is. Onze kleding en accessoires zijn gemaakt van zachte, veilige materialen en met liefde geselecteerd. Zo combineer je stijl, comfort én speelsheid."
+      }
+    },
+    "accessories": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Maak de look compleet",
+        "collection": "accessoires",
+        "products_to_show": 4
+      }
+    },
+    "testimonials": {
+      "type": "rich-text",
+      "settings": {
+        "title": "Wat ouders zeggen",
+        "text": "“Snelle levering en prachtige kwaliteit!” – Lisa  \n“Mijn dochter voelt zich zo comfortabel in deze outfits.” – Sarah"
+      }
+    },
+    "instagram": {
+      "type": "rich-text",
+      "settings": {
+        "title": "Volg ons avontuur op Instagram",
+        "text": "Bekijk de laatste looks en inspiratie op @kleineboefies"
+      }
+    },
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "background_color": "#D7E9F7",
+        "text_color": "#333333",
+        "show_newsletter": true,
+        "menu_1": "footer-over-ons",
+        "menu_2": "footer-klantenservice",
+        "menu_3": "footer-volg-ons"
+      }
     }
   },
   "order": [
+    "promo-bar",
+    "header",
     "hero",
-    "featured",
-    "rich"
+    "featured-collection",
+    "rich-text",
+    "accessories",
+    "testimonials",
+    "instagram",
+    "footer"
   ]
 }
