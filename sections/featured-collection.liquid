@@ -1,0 +1,40 @@
+{% liquid
+  assign coll = section.settings.collection
+%}
+<div class="container" style="padding:1rem 0 2rem;">
+  {% if section.settings.heading != blank %}
+    <h2 style="margin-bottom:.5rem;">{{ section.settings.heading }}</h2>
+  {% endif %}
+  <div class="product-grid">
+    {% for product in coll.products limit: section.settings.products_to_show %}
+      <div class="product-card">
+        <a href="{{ product.url }}">
+          <div class="thumb">
+            {% if product.featured_image %}
+              <img src="{{ product | image_url: width: 480 }}" alt="{{ product.title }}" style="width:100%;height:100%;object-fit:cover;">
+            {% else %}
+              <span style="opacity:.6;">Geen afbeelding</span>
+            {% endif %}
+          </div>
+          <div class="title">{{ product.title }}</div>
+          <div class="price">{{ product.price | money }}</div>
+        </a>
+      </div>
+    {% else %}
+      <div class="alert">Geen producten gevonden. Koppel een collectie in de sectie-instellingen.</div>
+    {% endfor %}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Uitgelichte collectie",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Titel", "default": "Onze favorieten" },
+    { "type": "collection", "id": "collection", "label": "Collectie" },
+    { "type": "range", "id": "products_to_show", "label": "Aantal producten", "min": 4, "max": 12, "step": 1, "default": 8 }
+  ],
+  "presets": [
+    { "name": "Uitgelichte collectie" }
+  ]
+}
+{% endschema %}

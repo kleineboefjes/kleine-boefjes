@@ -1,0 +1,26 @@
+{% assign has_logo = settings.logo %}
+<section class="container flex items-center justify-between py-3">
+  <div class="flex items-center gap-2">
+    <a href="{{ routes.root_url }}" class="flex items-center gap-2" aria-label="{{ shop.name }} home">
+      {% if has_logo %}
+        <img src="{{ settings.logo | image_url: width: 240 }}" alt="{{ shop.name }}" style="max-width: {{ settings.logo_max_width }}px; height:auto;">
+      {% else %}
+        <strong style="font-size:1.25rem;">Kleine Boefies</strong>
+      {% endif %}
+    </a>
+    <span class="badge" aria-hidden="true">{{ settings.store_tagline }}</span>
+  </div>
+  <nav class="menu" role="navigation" aria-label="Hoofdmenu">
+    {% if settings.main_menu != blank %}
+      <ul style="display:flex;gap:.5rem;list-style:none;margin:0;padding:0;">
+        {% for link in linklists[settings.main_menu].links %}
+          <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </nav>
+  <div class="flex items-center gap-2">
+    <a href="{{ routes.search_url }}" aria-label="{{ 'general.search' | t }}">🔎</a>
+    <a href="{{ routes.cart_url }}" aria-label="{{ 'general.cart' | t }}">🛒 ({{ cart.item_count }})</a>
+  </div>
+</section>

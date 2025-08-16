@@ -1,0 +1,25 @@
+<div class="container" style="padding:2rem 0;">
+  <div class="card" style="padding:1.25rem;">
+    {% for block in section.blocks %}
+      {% case block.type %}
+        {% when 'heading' %}
+          <h2>{{ block.settings.text }}</h2>
+        {% when 'paragraph' %}
+          <p style="color:var(--muted);">{{ block.settings.text }}</p>
+        {% when 'button' %}
+          <a class="btn" href="{{ block.settings.link }}">{{ block.settings.label }}</a>
+      {% endcase %}
+    {% endfor %}
+  </div>
+</div>
+{% schema %}
+{
+  "name":"Rijke tekst",
+  "blocks":[
+    {"type":"heading","name":"Kop","settings":[{"type":"text","id":"text","label":"Tekst","default":"Waarom kiezen voor Kleine Boefies?"}]},
+    {"type":"paragraph","name":"Paragraaf","settings":[{"type":"richtext","id":"text","label":"Tekst","default":"<p>Zachte stoffen, veilige materialen en speelse ontwerpen.</p>"}]},
+    {"type":"button","name":"Knop","settings":[{"type":"url","id":"link","label":"Link"},{"type":"text","id":"label","label":"Label","default":"Shop nu"}]}
+  ],
+  "presets":[{"name":"Rijke tekst"}]
+}
+{% endschema %}

@@ -1,0 +1,39 @@
+<div class="container" style="padding:1rem 0 2rem;">
+  <h1>{{ collection.title }}</h1>
+  {% if collection.description != blank %}<p style="color:var(--muted);">{{ collection.description }}</p>{% endif %}
+  <div class="product-grid" style="margin-top:1rem;">
+    {% for product in collection.products %}
+      <div class="product-card">
+        <a href="{{ product.url }}">
+          <div class="thumb">
+            {% if product.featured_image %}
+              <img src="{{ product | image_url: width: 480 }}" alt="{{ product.title }}" style="width:100%;height:100%;object-fit:cover;">
+            {% else %}
+              <span style="opacity:.6;">Geen afbeelding</span>
+            {% endif %}
+          </div>
+          <div class="title">{{ product.title }}</div>
+          <div class="price">{{ product.price | money }}</div>
+        </a>
+      </div>
+    {% else %}
+      <div class="alert">Geen producten in deze collectie.</div>
+    {% endfor %}
+  </div>
+  {% paginate collection.products by 24 %}
+    <div class="pagination">
+      {% if paginate.parts.size > 0 %}
+        {% for part in paginate.parts %}
+          {% if part.is_link %}
+            <a href="{{ part.url }}">{{ part.title }}</a>
+          {% else %}
+            <span>{{ part.title }}</span>
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+    </div>
+  {% endpaginate %}
+</div>
+{% schema %}
+{ "name": "Collectie" }
+{% endschema %}

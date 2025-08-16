@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>{{ page_title }}{% if current_tags %} – {{ current_tags | join: ', ' }}{% endif %}{% if current_page != 1 %} – Pagina {{ current_page }}{% endif %} – {{ shop.name }}</title>
+    <meta name="description" content="{{ page_description | default: shop.meta_description }}">
+    <link rel="preconnect" href="https://cdn.shopify.com">
+    <link rel="canonical" href="{{ canonical_url }}">
+    {{ content_for_header }}
+    <link href="{{ 'theme.css' | asset_url }}" rel="stylesheet">
+    <style>
+      :root {
+        --bg: {{ settings.color_bg }};
+        --text: {{ settings.color_text }};
+        --muted: {{ settings.color_muted }};
+        --primary: {{ settings.color_primary }};
+        --primary-text: {{ settings.color_primary_text }};
+        --accent: {{ settings.color_accent }};
+        --border: {{ settings.color_border }};
+      }
+      html { scroll-behavior:smooth; }
+      body {
+        margin:0;
+        background:var(--bg);
+        color:var(--text);
+        font-family: {% if settings.font_body == 'inter' %}'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto{% elsif settings.font_body == 'poppins' %}'Poppins',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto{% elsif settings.font_body == 'nunito' %}'Nunito',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto{% else %}-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto{% endif %}, sans-serif;
+        line-height:1.6;
+      }
+      h1,h2,h3,h4 {
+        font-family: {% if settings.font_headings == 'inter' %}'Inter'{% elsif settings.font_headings == 'poppins' %}'Poppins'{% elsif settings.font_headings == 'nunito' %}'Nunito'{% else %}-apple-system{% endif %}, sans-serif;
+        line-height:1.2;
+        margin:0 0 .5rem 0;
+      }
+      .container { max-width:1180px; margin:0 auto; padding:0 1rem; }
+      .btn { display:inline-block; padding:.75rem 1rem; border-radius:999px; border:1px solid var(--border); background:var(--primary); color:var(--primary-text); text-decoration:none; font-weight:600; }
+      .btn:hover{ filter:brightness(.95); }
+      .grid{ display:grid; gap:1rem; }
+      .grid-2{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .grid-3{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+      .grid-4{ grid-template-columns:repeat(4,minmax(0,1fr)); }
+      .card{ border:1px solid var(--border); border-radius:16px; overflow:hidden; background:#fff; }
+      .price { font-weight:700; }
+      .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0;}
+      header.header { position: {% if settings.sticky_header %}sticky{% else %}static{% endif %}; top:0; z-index:50; background: {% if settings.header_style == 'solid' %}var(--primary){% else %}rgba(255,255,255,.8){% endif %}; backdrop-filter: blur(8px); border-bottom:1px solid var(--border); }
+      .menu a{ color:inherit; text-decoration:none; padding:.5rem .75rem; border-radius:8px; }
+      .menu a:hover{ background:rgba(0,0,0,.05); }
+      .badge{ display:inline-block; background:var(--accent); color:#3a0a12; padding:.25rem .5rem; border-radius:999px; font-size:.75rem; }
+      footer{ border-top:1px solid var(--border); background:#fff; }
+    </style>
+  </head>
+  <body>
+    {% section 'promo-bar' %}
+    {% section 'header' %}
+    <main role="main">{{ content_for_layout }}</main>
+    {% section 'footer' %}
+  </body>
+</html>
